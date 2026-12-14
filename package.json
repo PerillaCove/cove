@@ -1,0 +1,64 @@
+{
+  "name": "@perillacove/cove",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": "^22.23.4 || ^24.22.1 || >=26.12.1"
+  },
+  "exports": {
+    ".": "./src/scene3d/Scene3DViewer.tsx",
+    "./ui": "./src/uiClasses.ts",
+    "./traits": "./src/integration/traits.ts",
+    "./simulation": "./src/integration/simulation.ts",
+    "./layout": "./src/scene3d/layout.ts",
+    "./quality": "./src/scene3d/quality.ts",
+    "./species": "./src/scene3d/species/capabilities.ts",
+    "./math": "./src/integration/math.ts",
+    "./exchange": "./src/integration/exchange.ts",
+    "./presentation": "./src/integration/presentation.ts",
+    "./element-glyph": "./src/integration/ElementGlyph.tsx",
+    "./exchange-glyph": "./src/integration/ExchangeGlyph.tsx",
+    "./lab": "./src/scene3d/dev/SpeciesLab.tsx",
+    "./poster": "./src/CovePoster.tsx",
+    "./marker": "./src/HotspotMarker.tsx",
+    "./motion": "./src/reducedMotion.ts",
+    "./disclosure": "./src/Disclosure.tsx"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@react-three/drei": "9.122.0",
+    "@react-three/fiber": "8.18.0",
+    "motion": "12.43.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router": "7.18.7",
+    "three": "0.161.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.1",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@types/three": "0.161.2",
+    "@vitejs/plugin-react-swc": "4.3.3",
+    "autoprefixer": "10.5.4",
+    "happy-dom": "21.0.4",
+    "postcss": "8.5.26",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vitest": "4.1.12"
+  },
+  "pnpm": {
+    "patchedDependencies": {
+      "three@0.161.0": "patches/three@0.161.0.patch"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.env*
+*.local
+*.log
+*.blend[0-9]*
+__pycache__/
+.DS_Store

@@ -1,0 +1,39 @@
+diff --git a/src/renderers/WebGLRenderer.js b/src/renderers/WebGLRenderer.js
+--- a/src/renderers/WebGLRenderer.js
++++ b/src/renderers/WebGLRenderer.js
+@@ -1049,7 +1049,8 @@
+ 						const materialProperties = properties.get( material );
+ 						const program = materialProperties.currentProgram;
+ 
+-						if ( program.isReady() ) {
++						// A material disposed during warmup no longer has a program to await.
++						if ( program === undefined || program.isReady() ) {
+ 
+ 							// remove any programs that report they're ready to use from the list
+ 							materials.delete( material );
+diff --git a/build/three.module.js b/build/three.module.js
+--- a/build/three.module.js
++++ b/build/three.module.js
+@@ -29699,7 +29699,8 @@
+ 						const materialProperties = properties.get( material );
+ 						const program = materialProperties.currentProgram;
+ 
+-						if ( program.isReady() ) {
++						// A material disposed during warmup no longer has a program to await.
++						if ( program === undefined || program.isReady() ) {
+ 
+ 							// remove any programs that report they're ready to use from the list
+ 							materials.delete( material );
+diff --git a/build/three.cjs b/build/three.cjs
+--- a/build/three.cjs
++++ b/build/three.cjs
+@@ -29701,7 +29701,8 @@
+ 						const materialProperties = properties.get( material );
+ 						const program = materialProperties.currentProgram;
+ 
+-						if ( program.isReady() ) {
++						// A material disposed during warmup no longer has a program to await.
++						if ( program === undefined || program.isReady() ) {
+ 
+ 							// remove any programs that report they're ready to use from the list
+ 							materials.delete( material );
