@@ -1,9 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { SCENE_PLACEMENTS } from "../scene3d/layout";
+import { SCENE_PLACEMENTS, SCENE_SPECIES } from "../scene3d/layout";
+import { createCoveSession } from "./simulation";
 import { ELEMENT_IDS } from "./math";
 import { capacityFootprintAt, matureCapacityDensity } from "./profiles";
 
 describe("living participant profiles", () => {
+  it("includes every registered species in the clearing's exchange", () => {
+    const participants = Object.values(createCoveSession().current.placements);
+    const active = participants.filter((p) =>
+      ELEMENT_IDS.some((element) => p.elements[element].capacity > 0),
+    );
+    expect(new Set(active.map((p) => p.species))).toEqual(
+      new Set(SCENE_SPECIES),
+    );
+  });
+
   it("gives every designed participant finite elemental capacity and reach", () => {
     for (const placement of SCENE_PLACEMENTS) {
       const density = matureCapacityDensity(placement.species);

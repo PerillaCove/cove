@@ -561,14 +561,6 @@ export function createCoveSession(
                 (received / cellWeight) *
                 capability.sameElementReturn[element].share,
             });
-          if (capability.fixesNitrogen && element === "air")
-            nextSources.earth[cellIndex].push({
-              ...port,
-              id: `${port.id}:nitrogen`,
-              mechanism: "nitrogen",
-              position: positions[index].earth,
-              amount: (received / cellWeight) * 0.35,
-            });
         }
       });
     }

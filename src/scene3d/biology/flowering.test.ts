@@ -30,10 +30,10 @@ describe("flowering phenology", () => {
   });
 
   it("moves smoothly from bud to receptive flower to fruit", () => {
-    const bud = flowerStageAt("cove_pear", 0.08, 1);
-    const open = flowerStageAt("cove_pear", 0.3, 1);
-    const fade = flowerStageAt("cove_pear", 0.58, 1);
-    const fruit = flowerStageAt("cove_pear", 0.76, 1);
+    const bud = flowerStageAt(0.08, 1);
+    const open = flowerStageAt(0.3, 1);
+    const fade = flowerStageAt(0.58, 1);
+    const fruit = flowerStageAt(0.76, 1);
 
     expect(bud.bud).toBeGreaterThan(0);
     expect(open.receptive).toBeGreaterThan(0.8);

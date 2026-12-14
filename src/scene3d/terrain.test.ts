@@ -2,28 +2,17 @@ import { describe, expect, it } from "vitest";
 import { SCENE_PLACEMENTS } from "./layout";
 import { COVE, shoreDistance } from "./coast";
 import { terrainHeight } from "./terrain";
-import { buildGuildPlantParts } from "./guildPlantModel";
 import { buildFlowerSlots } from "./biology/flowering";
 import { chickenPoseAt, duckPoseAt } from "./species/birdMotion";
 
 describe("the coastal habitat", () => {
-  it("keeps rooted participants and their ground-level organs on land", () => {
+  it("keeps land placements and blossoms on land", () => {
     for (const placement of SCENE_PLACEMENTS) {
       if (placement.species === "muscovy_duck") continue;
       const [x, , z] = placement.position;
       expect(terrainHeight(x, z), String(placement.seed)).toBeGreaterThan(
         COVE.waterLevel,
       );
-    }
-    for (const part of buildGuildPlantParts()) {
-      for (const dx of [-part.scale[0], part.scale[0]]) {
-        for (const dz of [-part.scale[2], part.scale[2]]) {
-          expect(
-            terrainHeight(part.position[0] + dx, part.position[2] + dz),
-            String(part.placement.seed),
-          ).toBeGreaterThan(COVE.waterLevel);
-        }
-      }
     }
     for (const slot of buildFlowerSlots(SCENE_PLACEMENTS)) {
       expect(

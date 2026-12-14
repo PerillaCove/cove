@@ -5,7 +5,6 @@ import { axisPoint, evaluateSkeleton, type Skeleton } from "./skeleton";
 import type { TreeDefinition } from "./treeDefinition";
 
 const SCAFFOLDS = 6;
-export const PEAR_SPURS = SCAFFOLDS * 2;
 export const PEAR_RADIUS = 2.3;
 
 // A central leader carries an upward spiral of fruiting limbs. Higher limbs

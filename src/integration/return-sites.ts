@@ -9,7 +9,6 @@ import {
 import { TREE_DEFINITIONS } from "../scene3d/species/treePresets";
 import { buildTreeOrgans } from "../scene3d/species/treeOrgans";
 import { evaluateSkeleton } from "../scene3d/species/skeleton";
-import { buildGuildPlantParts } from "../scene3d/guildPlantModel";
 import type { FlowerSlot } from "../scene3d/biology/flowering";
 import { RENEWAL } from "./renewal";
 import type { ReturnSite } from "./return-store";
@@ -102,18 +101,6 @@ export function buildReturnSites(
               axis.renewal!.offset,
               element,
             );
-        });
-    } else if (hasSceneRenderKind(placement.species, "guild_plant")) {
-      buildGuildPlantParts([placement])
-        .filter((part) => part.primitive === "leaf")
-        .forEach((part, index) => {
-          add(
-            "leaf",
-            index,
-            part.position[0],
-            part.position[2],
-            part.renewalOffset ?? 0,
-          );
         });
     } else if (!getSceneCapability(placement.species).pollinator) {
       add(
