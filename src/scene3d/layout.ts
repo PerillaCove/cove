@@ -1,7 +1,7 @@
 /**
  * Handcrafted layout for the sample-tropical from-scratch 3D cove scene.
  *
- * The grove frames the left shore; bananas and flowering guilds occupy the
+ * The grove frames the left shore; bananas and flowering pears occupy the
  * sunnier right bank. Low planting and grazing ground wrap the inner beach,
  * keeping a clear view through the headlands to the sea.
  *
@@ -21,19 +21,10 @@ import { COVE } from "./coast";
 
 export { SCENE_SPECIES, type SceneSpecies };
 
-export type GuildPlantSpecies = SceneSpeciesFor<"guild_plant">;
-export const GUILD_PLANT_SPECIES = SCENE_SPECIES.filter((species) =>
-  hasSceneRenderKind(species, "guild_plant"),
-);
-
 export type BirdSpecies = SceneSpeciesFor<"flock">;
 export const BIRD_SPECIES = SCENE_SPECIES.filter((species) =>
   hasSceneRenderKind(species, "flock"),
 );
-
-export const isGuildPlantSpecies = (
-  species: SceneSpecies,
-): species is GuildPlantSpecies => hasSceneRenderKind(species, "guild_plant");
 
 export const isBirdSpecies = (species: SceneSpecies): species is BirdSpecies =>
   hasSceneRenderKind(species, "flock");

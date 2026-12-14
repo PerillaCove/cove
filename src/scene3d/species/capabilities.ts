@@ -1,4 +1,4 @@
-import { PEAR_RADIUS, PEAR_SPURS } from "./pear";
+import { PEAR_RADIUS } from "./pear";
 import type { TurnoverRhythm } from "../../integration/renewal";
 import { speciesTraits } from "../../integration/traits";
 import { emptyElementRecord, type ElementId } from "../../integration/math";
@@ -9,14 +9,9 @@ import { cowProportions } from "./cowGrowth";
 import { DURIAN } from "./durian";
 import { JACKFRUIT } from "./jackfruit";
 
-export type SceneRenderKind =
-  "tree" | "ground_patch" | "guild_plant" | "mammal" | "flock" | "pollinator";
-
-export type FlowerMorphology = "pear_blossom" | "trumpet" | "peanut_bloom";
+export type SceneRenderKind = "tree" | "mammal" | "flock" | "pollinator";
 
 export interface FloweringCapability {
-  morphology: FlowerMorphology;
-  slotCount: number;
   pollinatedEarthReturn?: number;
 }
 
@@ -41,7 +36,6 @@ export interface SceneSpeciesCapability {
       mechanism: Extract<ExchangeMechanism, "exchange" | "material">;
     }
   >;
-  fixesNitrogen?: boolean;
   flowering?: FloweringCapability;
   pollinator?: PollinatorCapability;
 }
@@ -114,18 +108,6 @@ export const SCENE_CAPABILITIES = {
       water: { ...PLANT_RETURNS.water, mechanism: "material" },
     },
   },
-  peanut: {
-    renderKind: "ground_patch",
-    rhythm: "quick",
-    matureRadius: () => 2.4,
-    markerHeight: () => 1,
-    sameElementReturn: PLANT_RETURNS,
-    fixesNitrogen: true,
-    flowering: {
-      morphology: "peanut_bloom",
-      slotCount: 6,
-    },
-  },
   cove_pear: {
     renderKind: "tree",
     rhythm: "steady",
@@ -133,28 +115,8 @@ export const SCENE_CAPABILITIES = {
     markerHeight: () => 3.9,
     sameElementReturn: PLANT_RETURNS,
     flowering: {
-      morphology: "pear_blossom",
-      slotCount: PEAR_SPURS,
       pollinatedEarthReturn: 0.18,
     },
-  },
-  sweet_potato__purple: {
-    renderKind: "guild_plant",
-    rhythm: "quick",
-    matureRadius: () => 3.2,
-    markerHeight: () => 0.35,
-    sameElementReturn: PLANT_RETURNS,
-    flowering: {
-      morphology: "trumpet",
-      slotCount: 3,
-    },
-  },
-  taro: {
-    renderKind: "guild_plant",
-    rhythm: "steady",
-    matureRadius: () => 1.7,
-    markerHeight: () => 1,
-    sameElementReturn: PLANT_RETURNS,
   },
   cow: {
     renderKind: "mammal",
@@ -193,7 +155,7 @@ export const SCENE_CAPABILITIES = {
       foragingRadius: 12,
     },
   },
-} satisfies Record<string, SceneSpeciesCapability>;
+} satisfies Record<keyof typeof speciesTraits, SceneSpeciesCapability>;
 
 export type SceneSpecies = keyof typeof SCENE_CAPABILITIES;
 

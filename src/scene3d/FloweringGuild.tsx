@@ -26,19 +26,7 @@ import {
   type FlowerSlot,
 } from "./biology/flowering";
 import { terrainHeight } from "./terrain";
-import type { FlowerMorphology } from "./species/capabilities";
-
-const MORPHOLOGIES: FlowerMorphology[] = [
-  "pear_blossom",
-  "trumpet",
-  "peanut_bloom",
-];
-
-const FLOWER_COLORS: Record<FlowerMorphology, THREE.Color> = {
-  pear_blossom: new THREE.Color("#fff4dd"),
-  trumpet: new THREE.Color("#b86fcb"),
-  peanut_bloom: new THREE.Color("#f5d33d"),
-};
+const FLOWER_COLOR = new THREE.Color("#fff4dd");
 const BUD_COLOR = new THREE.Color("#84a548");
 const FLOWER_VISUAL_SCALE = 0.32;
 const PEAR_VISUAL_SCALE = 0.54;
@@ -63,50 +51,8 @@ const createPearBlossomGeometry = (): THREE.BufferGeometry => {
   return merged;
 };
 
-const createTrumpetGeometry = (): THREE.BufferGeometry => {
-  const profile = [
-    new THREE.Vector2(0.12, 0),
-    new THREE.Vector2(0.18, 0.28),
-    new THREE.Vector2(0.42, 0.58),
-    new THREE.Vector2(0.82, 0.82),
-    new THREE.Vector2(0.95, 0.92),
-  ];
-  const geometry = new THREE.LatheGeometry(profile, 10);
-  geometry.rotateX(Math.PI / 2);
-  geometry.translate(0, 0, 0.08);
-  return geometry;
-};
-
-const createPeanutBloomGeometry = (): THREE.BufferGeometry => {
-  const base = new THREE.SphereGeometry(0.5, 8, 6);
-  const petals = Array.from({ length: 4 }, (_, index) => {
-    const angle = (index / 4) * Math.PI * 2;
-    const geometry = base.clone();
-    geometry.scale(0.62, 0.16, 0.42);
-    geometry.rotateY(angle);
-    geometry.translate(Math.cos(angle) * 0.32, 0, Math.sin(angle) * 0.32);
-    return geometry;
-  });
-  base.dispose();
-  const merged = mergeGeometries(petals, false)!;
-  petals.forEach((petal) => petal.dispose());
-  merged.computeVertexNormals();
-  return merged;
-};
-
-const FLOWER_GEOMETRIES: Record<FlowerMorphology, THREE.BufferGeometry> = {
-  pear_blossom: createPearBlossomGeometry(),
-  trumpet: createTrumpetGeometry(),
-  peanut_bloom: createPeanutBloomGeometry(),
-};
-
-const FLOWER_MATERIALS = Object.fromEntries(
-  MORPHOLOGIES.map((morphology) => [
-    morphology,
-    flowerMaterial(FLOWER_COLORS[morphology]),
-  ]),
-) as Record<FlowerMorphology, THREE.MeshStandardMaterial>;
-
+const FLOWER_GEOMETRY = createPearBlossomGeometry();
+const FLOWER_MATERIAL = flowerMaterial(FLOWER_COLOR);
 const PEAR_GEOMETRY = createFruitGeometry("pear", 0);
 const PEAR_GREEN = new THREE.Color(PEAR_DEFINITION.fruitColors(0).unripe);
 const PEAR_RIPE = new THREE.Color(PEAR_DEFINITION.fruitColors(0).ripe);
@@ -129,7 +75,7 @@ interface FloweringGuildProps {
   smoothRotationsRef: MutableRefObject<Record<string, number>>;
 }
 
-/** Flowers and fruit share pure slots with pollination and add four draws total. */
+/** Flowers and fruit share the same slots used for pollination. */
 export default function FloweringGuild({
   refineFruit = false,
   receptions,
@@ -155,42 +101,28 @@ export default function FloweringGuild({
     if (session) sessionReleases.set(session, events);
     return events;
   }, [session]);
-  const byMorphology = useMemo(
+  const blossoms = useMemo(
     () =>
-      Object.fromEntries(
-        MORPHOLOGIES.map((morphology) => [
-          morphology,
-          slots
-            .filter((slot) => slot.morphology === morphology)
-            .map((slot) => ({
-              ...slot,
-              groundY: terrainHeight(slot.position[0], slot.position[2]),
-              slopeX:
-                terrainHeight(slot.position[0] - 0.5, slot.position[2]) -
-                terrainHeight(slot.position[0] + 0.5, slot.position[2]),
-              slopeZ:
-                terrainHeight(slot.position[0], slot.position[2] - 0.5) -
-                terrainHeight(slot.position[0], slot.position[2] + 0.5),
-            })),
-        ]),
-      ) as Record<
-        FlowerMorphology,
-        (FlowerSlot & { groundY: number; slopeX: number; slopeZ: number })[]
-      >,
+      slots.map((slot) => ({
+        ...slot,
+        groundY: terrainHeight(slot.position[0], slot.position[2]),
+        slopeX:
+          terrainHeight(slot.position[0] - 0.5, slot.position[2]) -
+          terrainHeight(slot.position[0] + 0.5, slot.position[2]),
+        slopeZ:
+          terrainHeight(slot.position[0], slot.position[2] - 0.5) -
+          terrainHeight(slot.position[0], slot.position[2] + 0.5),
+      })),
     [slots],
   );
-  const refs = useRef<Record<FlowerMorphology, THREE.InstancedMesh | null>>({
-    pear_blossom: null,
-    trumpet: null,
-    peanut_bloom: null,
-  });
+  const flowerRef = useRef<THREE.InstancedMesh>(null);
   const fruitRef = useRef<THREE.InstancedMesh>(null);
   useEffect(() => {
     if (refineFruit && fruitRef.current)
       return refineVisibleFruit(fruitRef.current, () =>
         createFruitGeometry("pear", 0, true),
       );
-  }, [refineFruit, byMorphology]);
+  }, [refineFruit, blossoms]);
   const scratch = useMemo(
     () => ({
       dummy: new THREE.Object3D(),
@@ -205,10 +137,9 @@ export default function FloweringGuild({
       ? session.current.round + session.progress
       : clock.elapsedTime;
     const { dummy, color } = scratch;
-    for (const morphology of MORPHOLOGIES) {
-      const mesh = refs.current[morphology];
-      if (!mesh) continue;
-      for (const [index, slot] of byMorphology[morphology].entries()) {
+    const mesh = flowerRef.current;
+    if (mesh) {
+      for (const [index, slot] of blossoms.entries()) {
         const reading = integration.placements[slot.placementKey];
         if (!reading) continue;
         const state = flowerStateAt(
@@ -238,7 +169,7 @@ export default function FloweringGuild({
         dummy.updateMatrix();
         mesh.setMatrixAt(index, dummy.matrix);
         const budShare = state.bud / Math.max(state.bud + state.flower, 1e-6);
-        color.copy(FLOWER_COLORS[morphology]).lerp(BUD_COLOR, budShare * 0.75);
+        color.copy(FLOWER_COLOR).lerp(BUD_COLOR, budShare * 0.75);
         const receipt = receptions?.get(slot.id)?.strength
           ? receptions.get(slot.id)
           : receptions?.get(slot.placementKey);
@@ -246,14 +177,14 @@ export default function FloweringGuild({
           color.lerp(ELEMENT_COLORS[receipt.element], receipt.strength);
         mesh.setColorAt(index, color);
       }
-      mesh.count = byMorphology[morphology].length;
+      mesh.count = blossoms.length;
       mesh.instanceMatrix.needsUpdate = true;
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     }
 
     const fruit = fruitRef.current;
     if (!fruit) return;
-    for (const [index, slot] of byMorphology.pear_blossom.entries()) {
+    for (const [index, slot] of blossoms.entries()) {
       const reading = integration.placements[slot.placementKey];
       if (!reading) continue;
       const rotation =
@@ -325,36 +256,24 @@ export default function FloweringGuild({
           .lerp(PEAR_RIPE, falling ? 1 : smoothstep(0.7, 0.92, phase)),
       );
     }
-    fruit.count = byMorphology.pear_blossom.length;
+    fruit.count = blossoms.length;
     fruit.instanceMatrix.needsUpdate = true;
     if (fruit.instanceColor) fruit.instanceColor.needsUpdate = true;
   });
 
-  const meshRef =
-    (morphology: FlowerMorphology) => (mesh: THREE.InstancedMesh | null) => {
-      refs.current[morphology] = mesh;
-    };
-
   return (
     <group>
-      {MORPHOLOGIES.map((morphology) => (
-        <instancedMesh
-          receiveShadow
-          key={morphology}
-          ref={meshRef(morphology)}
-          args={[
-            FLOWER_GEOMETRIES[morphology],
-            FLOWER_MATERIALS[morphology],
-            byMorphology[morphology].length,
-          ]}
-          frustumCulled={false}
-          raycast={() => null}
-        />
-      ))}
+      <instancedMesh
+        receiveShadow
+        ref={flowerRef}
+        args={[FLOWER_GEOMETRY, FLOWER_MATERIAL, blossoms.length]}
+        frustumCulled={false}
+        raycast={() => null}
+      />
       <instancedMesh
         receiveShadow
         ref={fruitRef}
-        args={[PEAR_GEOMETRY, pearMaterial, byMorphology.pear_blossom.length]}
+        args={[PEAR_GEOMETRY, pearMaterial, blossoms.length]}
         frustumCulled={false}
         raycast={() => null}
       />

@@ -2,7 +2,7 @@ import type { Snapshot } from "./snapshot";
 import { measureTurnover, type ElementId, type TurnoverReading } from "./math";
 
 export type ExchangeMechanism =
-  "exchange" | "material" | "pollination" | "nitrogen" | "storage";
+  "exchange" | "material" | "pollination" | "storage";
 export type ExchangeRole = "supply" | "capacity";
 export type ExchangePosition = readonly [number, number, number];
 

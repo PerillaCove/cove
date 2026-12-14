@@ -179,17 +179,6 @@ export default function CoveScene({
             }
           : {};
 
-        if (renderKind === "guild_plant") {
-          return hotspotId ? (
-            <PlantAnchor
-              key={key}
-              placement={placement}
-              groundY={ground[1]}
-              dynamicAnchors={dynamicAnchors}
-            />
-          ) : null;
-        }
-
         if (renderKind === "flock") {
           return null;
         }
