@@ -94,10 +94,15 @@ forms and the same rules for revealing detail.
 
 ## Rights
 
-Nikhil owns his writings and the PerillaCove name, brand, and logo.
-All rights to those works and marks are reserved. Links to the writings
-grant no rights to reproduce them.
+The [MIT license](LICENSE) applies only to the Cove software in this
+repository. It grants no rights to the PerillaCove web app or any other
+software outside this repository.
 
-The [MIT license](LICENSE) covers the software. Original models and scene
-artwork are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Nikhil retains all rights to his writings and the PerillaCove name, brand,
+and logo. Neither the software nor the artwork license covers them. You may
+keep the two [in-scene texts](NOTICE.md#writings-and-brand) with the Cove
+when redistributing it. Links to articles grant no permission to copy them.
+
+Nikhil's original 3D models and scene artwork are available under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 See [credits and permissions](NOTICE.md) for attribution and third-party materials.

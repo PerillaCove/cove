@@ -2,9 +2,16 @@
 
 ## Software
 
-The simulation, rendering code, shaders, interface code and model generation
-scripts are available under the [MIT license](LICENSE). Keep the copyright
-and license notice with copies or substantial portions of the software.
+The [MIT license](LICENSE) applies only to the Cove software distributed
+in this repository, including its simulation, rendering code, shaders,
+interface, demo, model generation scripts and associated technical documentation.
+Keep the copyright and license notice with copies or substantial portions
+of the software.
+
+This license grants no rights to the PerillaCove web app or to any other
+software outside this repository. Embedding the Cove in an application
+does not extend the Cove's license to that application. Third-party
+software remains subject to its own licenses.
 
 ## Artwork
 
@@ -22,12 +29,16 @@ for the [sky](https://polyhaven.com/a/kloppenheim_06_puresky),
 
 ## Writings and brand
 
-Nikhil retains all rights to his writings and to the PerillaCove brand,
-name and logo. The software and artwork licenses grant no rights to the
-linked articles, the PerillaCove logo or the use of PerillaCove as your brand.
-You may keep the introductory paragraph and the linked quotation from
-[Forged in Fire](https://perillacove.com/writing/portals-and-butterflies/#forged-in-fire)
-with the Cove when redistributing it. The full writings remain Nikhil's.
+Nikhil retains the copyright in his writings and all rights to the
+PerillaCove name, brand and logo. Neither MIT nor CC BY 4.0 licenses those
+writings or brand assets. No trademark rights or endorsement are granted.
+
+Nikhil separately permits you to keep two texts with the Cove when
+redistributing it. These are the opening paragraph of the [README](README.md)
+and the linked sentence in the panel, “It is integration, not time, that
+turns the loop.” This permission does not extend to reproducing either
+text separately or to copying [Forged in Fire](https://perillacove.com/writing/portals-and-butterflies/#forged-in-fire)
+or any other linked writing. All other rights are reserved.
 
 ## Third-party software
 
