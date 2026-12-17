@@ -1,6 +1,6 @@
 # The Cove
 
-The Cove is a cinematic, gamelike instantiation of the forces of nature … an integrated system in flawless turnover where waste approaches zero. It is a conceptual goldilocks zone where seemingly-distinct Flows and Structures coalesce.
+A macrocosm of scenes imaginatively fluent yet attuned to the forces of nature.
 
 [Visit the Cove](https://perillacove.com/cove)
 
