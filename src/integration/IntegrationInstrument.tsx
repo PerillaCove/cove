@@ -207,9 +207,9 @@ export default function IntegrationInstrument({
         href="https://perillacove.com/writing/portals-and-butterflies/#forged-in-fire"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="It is integration, not time, that turns the loop. Read Forged in Fire (opens in a new tab)"
+        aria-label="Growth is a function not of time but of integrated rotation."
       >
-        It is integration, not time, that turns the loop.{" "}
+        Growth is a function not of time but of integrated rotation.{" "}
         <span className="pt-integration-gateway" aria-hidden="true">
           ↗
         </span>
