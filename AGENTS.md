@@ -17,3 +17,8 @@ Start from current main and work on a topic branch. Use pull requests and
 wait for green CI before merging. Never commit or push directly to main.
 Keep the first paragraph of the README in plain text. It also opens the
 in-scene panel.
+
+When Cove is a submodule in the PerillaCove workspace, read the parent
+workspace’s `AGENTS.md` before merging. Follow its on-demand sync instructions
+to carry the merged Cove commit into the web app. Skip this step in
+standalone checkouts.
