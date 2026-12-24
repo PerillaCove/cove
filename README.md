@@ -39,6 +39,10 @@ is modeled, its presence in the setting must not imply mathematical credit.
 
 Elegant from afar, intricate up close.
 
+[Ruby and the Living Cove](docs/ruby-and-the-living-cove.md) is a plan for
+a one-minute arrival by skiff. Ruby leads the visitor into the grove, then
+leaves them free to explore. Work paused after the thirteenth portrait study.
+
 ## Integration Score
 
 [The writing](https://perillacove.com/writing/portals-and-butterflies/#forged-in-fire), specifically the Forged in Fire section,
