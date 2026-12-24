@@ -97,22 +97,31 @@ private. Anything delivered for browser playback can be inspected. Check
 
 The following paths refer to the artist's local `art/ruby` directory.
 The public repository contains the plan. Keep the film, artwork and
-editable sources local. The loose and tied portrait references are in
-`References`.
+editable sources local.
 
-- **Crossing** holds the one-minute timing study (`The-Cove.mp4`), its
-  storyboard, arrival illustration and editable film sources (`Sources.tar.gz`).
-  It uses an earlier character. `Comparison.mp4` compares 0:42–0:55 in
-  Three.js and Cycles. In the Cycles take, Ruby and the pod appear against
-  a softened image of the grove.
+- **References** holds the original drawings. Start with `Turnaround.png`
+  for likeness and proportions. Use `Hair-Down.png` and `Low-Ponytail.png`
+  for the two hairstyles and `Arrival.png` for the opening shot.
+  `Front-Portrait.png` is a supplementary face study from the film sources.
 - **Portraits/Study-13** holds the separate ten-second action at the tree.
-  Start with `Ruby-Turnaround.png` and `Compare.html`. The editable Blender
-  master, motion export and `Study-13-Sources.zip` belong together. The
-  archive includes the earlier facial foundation and the styling controls.
+  Open `Compare.html` and choose Turnaround. The editable master
+  (`Ruby.blend`), motion export (`Ruby.glb`) and `Study-13-Sources.zip`
+  belong together. The archive includes the earlier facial foundation
+  and the styling controls.
   The saved comparisons show earlier versions. Rebuilding those comparisons
   requires the earlier exports, but rebuilding Ruby herself does not.
   Finger contact and the elastic closure are staged. This action ends
   with the turn and leaves the pod opening to the film.
+- **Crossing** holds the one-minute timing study (`The-Cove.mp4`), its
+  storyboard and editable film sources (`Sources.tar.gz`). It uses an
+  earlier Ruby. Here `Ruby.blend` is the film character and `Study.blend`
+  holds the animated shot at the tree. `Comparison.mp4` places the separate
+  `Real-time.mp4` and `Cycles.mp4` renders of 0:42–0:55 side by side.
+  In the Cycles take, Ruby and the pod appear against a softened image
+  of the grove.
+- **Archive** holds the earlier dress, shore and Leafcraft prototypes.
+  The film source archive already includes the Leafcraft rig as
+  `base.blend`. Study 13 has its own character and motion.
 
 When work resumes, first decide whether the current sculpt can carry the
 drawing's expression through a turn. Compare level gaze, looking up and
